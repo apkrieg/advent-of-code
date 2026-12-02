@@ -8,12 +8,6 @@ var ids = File
     .OrderByDescending(x => x.Count())
     .ToArray();
 
-if (ids.Length < 3)
-{
-    Console.WriteLine("Not enough data.");
-    return;
-}
-
 var part1 = ids[..3].Aggregate(1, (acc, x) => acc * x.Key);
 var part2 = ids[^3..].Aggregate(1, (acc, x) => acc * x.Key);
 
