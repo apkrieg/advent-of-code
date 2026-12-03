@@ -3,8 +3,7 @@
 var ids = File
     .ReadAllText("./input.txt")
     .Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-    .Select(int.Parse)
-    .CountBy(x => x)
+    .CountBy(int.Parse)
     .OrderByDescending(x => x.Value)
     .ToArray();
 
