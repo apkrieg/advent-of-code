@@ -4,8 +4,8 @@ var ids = File
     .ReadAllText("./input.txt")
     .Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
     .Select(int.Parse)
-    .GroupBy(x => x)
-    .OrderByDescending(x => x.Count())
+    .CountBy(x => x)
+    .OrderByDescending(x => x.Value)
     .ToArray();
 
 var part1 = ids[..3].Aggregate(1, (acc, x) => acc * x.Key);
